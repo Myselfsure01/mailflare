@@ -70,6 +70,8 @@ interface CloudflareEnv {
 	CF_TOKEN?: string;
 	/** Deployed Worker name Email Routing rules target; defaults to "mailflare". */
 	CF_EMAIL_WORKER_NAME?: string;
+	/** Scoped API token (Account Analytics Read + Workers AI Read) powering the live Workers AI usage card on the AI usage page. */
+	CF_ANALYTICS_TOKEN?: string;
 	CF_API_KEY?: string;
 	CF_EMAIL?: string;
 	TURNSTILE_SECRET_KEY?: string;
