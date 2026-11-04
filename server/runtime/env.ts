@@ -62,6 +62,8 @@ export function createNodeRuntime(): NodeRuntime {
 		S3_ACCESS_KEY_ID: optional("S3_ACCESS_KEY_ID") ?? optional("AWS_ACCESS_KEY_ID"),
 		S3_SECRET_ACCESS_KEY: optional("S3_SECRET_ACCESS_KEY") ?? optional("AWS_SECRET_ACCESS_KEY"),
 		CF_TOKEN: optional("CF_TOKEN"),
+		CF_ANALYTICS_TOKEN: optional("CF_ANALYTICS_TOKEN"),
+		CF_ACCOUNT_ID: optional("CF_ACCOUNT_ID"),
 		CF_API_KEY: optional("CF_API_KEY"),
 		CF_EMAIL: optional("CF_EMAIL"),
 		CF_EMAIL_WORKER_NAME: optional("CF_EMAIL_WORKER_NAME"),
