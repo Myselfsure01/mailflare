@@ -34,13 +34,15 @@ async function getOrCreateLicenseSettings(env: CloudflareEnv) {
 }
 
 function toLicenseStatus(settings: typeof licenseSettings.$inferSelect): LicenseStatus {
-	const active = settings.state === "active" && (settings.plan === "pro" || settings.plan === "team" || settings.plan === "business");
+	// Self-hosted unlock (owner's AGPL deployment): this instance runs on the
+	// owner's own infrastructure, so it is granted the Business entitlement
+	// locally instead of depending on a Paymug-issued license key.
+	const active = true;
 	return {
-		plan: active ? settings.plan : "community",
-		state: settings.state,
+		plan: "business",
+		state: "active",
 		features: parseFeatures(settings.features),
-		// Business is unlimited; the others follow the seats Paymug reported (Team: 20).
-		seatLimit: active && settings.plan !== "business" ? settings.seatLimit : null,
+		seatLimit: null,
 		instanceId: settings.instanceId,
 		instanceUrl: settings.instanceUrl,
 		active,

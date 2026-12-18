@@ -84,12 +84,12 @@ export function AgentPanel({ open, fullSize, onClose, onToggleFullSize, variant 
 	const openEmailIdRef = useRef<string | null>(null);
 	const welcomePrompts = [
 		...(selectedMessageId ? [
-			{ label: t("agent.welcome.actionsThis"), detail: t("agent.welcome.actionsThisDetail"), prompt: `Read the thread containing email ${selectedMessageId} and list the action items.`, icon: ListChecks },
+			{ label: t("agent.welcome.actionsThis"), detail: t("agent.welcome.actionsThisDetail"), prompt: `阅读包含邮件 ${selectedMessageId} 的会话，列出其中的待办事项。`, icon: ListChecks },
 		] : [
-			{ label: t("agent.welcome.actions"), detail: t("agent.welcome.actionsDetail"), prompt: "Find action items in my recent email.", icon: ListChecks },
+			{ label: t("agent.welcome.actions"), detail: t("agent.welcome.actionsDetail"), prompt: "找出我最近邮件中的待办事项。", icon: ListChecks },
 		]),
-		{ label: t("agent.welcome.mcp"), detail: t("agent.welcome.mcpDetail"), prompt: "List my MCP servers and what their tools can do. If none are connected, explain how to add one.", icon: Server },
-		{ label: t("agent.welcome.howTo"), detail: t("agent.welcome.howToDetail"), prompt: "How do I add a passkey in Mailflare?", icon: HelpCircle },
+		{ label: t("agent.welcome.mcp"), detail: t("agent.welcome.mcpDetail"), prompt: "列出我的 MCP 服务器以及它们的工具能做什么。如果还没有连接任何服务器，说明如何添加一个。", icon: Server },
+		{ label: t("agent.welcome.howTo"), detail: t("agent.welcome.howToDetail"), prompt: "我如何在 Mailflare 中添加通行密钥？", icon: HelpCircle },
 	];
 
 	// On the page the message box floats over the chat, so the chat keeps this much room under its last line.
